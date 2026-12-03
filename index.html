@@ -87,6 +87,9 @@
   ol.ring li span { color: var(--muted); }
   .field { width: 100%; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line); background: rgba(0,0,0,.25); color: var(--ink); font: 500 16px "Manrope"; margin: 6px 0 10px; }
   .small { font-size: 13px; color: var(--muted); }
+  .priv { font-size: 12px; line-height: 1.4; color: var(--muted); margin: 8px 0 0; text-align: left; }
+  .priv a { color: inherit; text-decoration: underline; }
+  .sheet .priv { color: #DCE8EC; opacity: .75; }
   .sign { font-family: "Marcellus"; color: var(--ink); font-size: 18px; margin-top: 6px; }
   audio { width: 100%; margin: 6px 0 14px; }
   a { color: var(--teal); }
@@ -435,6 +438,7 @@ posthog.init('phc_nYeFET3DW6aNxjxe8SU9pGXSGdHgKDZSk2PjH43KQELD',{api_host:'https
         <input id="r-hp" name="hp_k7" type="text" tabindex="-1" autocomplete="off" data-lpignore="true" data-form-type="other" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <label class="consent"><input type="checkbox" id="r-consent"><span>Nõustun saama materjali ja veel kasulikke nippe. Saan alati loobuda.</span></label>
         <button class="btn" id="r-send" style="margin-top:4px">Ava kompass</button>
+        <p class="priv">Andmeid kasutame ainult kirjade saatmiseks. Saad igal ajal loobuda. <a href="tingimused.html#privaatsus" target="_blank" rel="noopener">Privaatsuspoliitika</a></p>
         <p class="small" id="r-sent" style="margin:10px 0 0"></p>
       </div>
   </div>
@@ -443,7 +447,7 @@ posthog.init('phc_nYeFET3DW6aNxjxe8SU9pGXSGdHgKDZSk2PjH43KQELD',{api_host:'https
     <section id="legal-pp">
       <h2>Privaatsus</h2>
       <p>Andmed kogub <b>Alpha Company OÜ</b> (registrikood 14812204), Mõisamaa tee 3, Aruküla, Raasiku vald, Harjumaa, h.oviir@gmail.com.</p>
-      <p>Kogume Sinu nime, e-posti ja kompassi vastused, et saata Sulle tulemus, häälsõnum ja LAEVi kirju. Ilma e-postita salvestame ainult anonüümsed vastused. Maksed vahendab Stripe. Andmeid hoitakse turvaliselt meie Google'i kontol ning neid ei müüda ega jagata kellegi teisega.</p>
+      <p>Kogume Sinu nime, e-posti ja kompassi vastused, et saata Sulle tulemus, häälsõnum ja LAEVi kirju. Ilma e-postita salvestame ainult anonüümsed vastused. Maksed vahendab Stripe. Andmeid hoitakse turvaliselt meie Google'i kontol (Google Sheets) ja e-posti teenustes (SendFox, Brevo), mis töötlevad neid meie nimel, ning neid ei müüda ega jagata kellegi teisega.</p>
       <p>Hoiame andmeid seni, kuni Sa loobud. Loobumiseks, andmete vaatamiseks või kustutamiseks kirjuta h.oviir@gmail.com või vasta ükskõik millisele meie kirjale. Sul on õigus pöörduda ka Andmekaitse Inspektsiooni poole.</p>
     </section>
     <section id="legal-mt">
@@ -681,6 +685,7 @@ posthog.init('phc_nYeFET3DW6aNxjxe8SU9pGXSGdHgKDZSk2PjH43KQELD',{api_host:'https
   }
   function send() {
     if (!ENDPOINT || PREVIEW) return;   // previews never write to the Sheet
+    { const h = $("r-hp"); if ((h && h.value) || (st.sheetAt && Date.now() - st.sheetAt < 3000)) return; }   // anti-bot: honeypot filled or submitted under 3 s after the form opened = silently dropped
     try { fetch(ENDPOINT, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(payload()) }); } catch (e) {}
   }
   $("r-send").onclick = () => {
@@ -749,7 +754,7 @@ posthog.init('phc_nYeFET3DW6aNxjxe8SU9pGXSGdHgKDZSk2PjH43KQELD',{api_host:'https
       $("vm-focus").classList.remove("hidden"); $("r-audio").play().catch(() => {}); };
   }
   // Email sheet
-  const openSheet = () => { if (st.email) return; $("r-sheet").classList.remove("hidden"); st.sheetShown = true; };
+  const openSheet = () => { if (st.email) return; $("r-sheet").classList.remove("hidden"); st.sheetShown = true; if (!st.sheetAt) st.sheetAt = Date.now(); };
   const closeSheet = () => { $("r-sheet").classList.add("hidden"); $("s-result").classList.remove("gatedB"); };   // B: closing falls back to the A view (no dead end)
   $("r-audio-wait").onclick = () => $("r-listen").onclick && $("r-listen").onclick();
   $("vm-focus-x").onclick = () => st.settle && st.settle();   // closing keeps it playing
