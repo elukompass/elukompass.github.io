@@ -695,7 +695,8 @@ posthog.init('phc_nYeFET3DW6aNxjxe8SU9pGXSGdHgKDZSk2PjH43KQELD',{api_host:'https
     if (!$("r-consent").checked) { $("r-sent").textContent = "Palun kinnita nõusolek, et saaksin Sulle kirjutada."; return; }
     st.consent = new Date().toISOString();
     try { const kc = JSON.parse(localStorage.getItem("kc") || "{}"); Object.assign(kc, { sex: st.sex, name: st.name, email: st.email }); localStorage.setItem("kc", JSON.stringify(kc)); } catch (e) {}   // later days do not ask again
-    send(); step("lugem", "Lead", null, { content_name: st.mc || "" });
+    send(); { const h = $("r-hp"); if (!((h && h.value) || (st.sheetAt && Date.now() - st.sheetAt < 3000))) { try { const b = new URLSearchParams(); b.append("EMAIL", st.email); b.append("email_address_check", ""); b.append("locale", "et"); b.append("html_type", "simple"); fetch(st.sex === "mees" ? "https://a5a1021b.sibforms.com/serve/MUIFAKV57NFUb2MKIBjz4QypxaGAP1z-TJfYdloRR0hwVOt20hTAxX6jwZLr0zjsIQPPbZlTCJAlXMnrVPynDJVEHodI4MBRWg0Uf2AWFzYpP0swRdFFZrwuRjLay15a9qMe6bKgkf8UAUtrKDLPxlNCV1tkMIi04fsJdq4JgEgqDOJR0hgY-LcG18D2FtaoywM3kIi9gzTEhmXdEg==" : "https://a5a1021b.sibforms.com/serve/MUIFABLgwsL8mzX9H_mwCFveCCuf8kHut5d2v7667LRnw_yeeFpZ9RmKt-2QC_bVx3HoCgdwSmIpnstjKh7r77NX-fPaUqWb858GbLX5aD_jUqeh8gTqt9bJ1mdX1Xl_E28AMigXEExqpzfhfrnLPvMG4O1itdGTdqHI6kAM48e5sVIcuWA9mWgstwtcKQJQzDUarhIzPQeHya9N-Q==", { method: "POST", mode: "no-cors", keepalive: true, body: b }); } catch (e) {} } }   // Brevo double opt-in form (consent ticked + anti-bot passed)
+    step("lugem", "Lead", null, { content_name: st.mc || "" });
     // Unlock: the audio plays here and is also sent by email
     closeSheet(); $("s-result").classList.remove("gated", "gatedB"); window.scrollTo({ top: 0, behavior: "smooth" });
     // After opt-in: how they want the reading (voice message or a call)
