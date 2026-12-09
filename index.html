@@ -676,7 +676,7 @@ posthog.init('phc_nYeFET3DW6aNxjxe8SU9pGXSGdHgKDZSk2PjH43KQELD',{api_host:'https
   }
 
   function payload() {
-    const o = { ts: new Date().toISOString(), sex: st.sex, name: st.name, email: st.email, consent: st.consent, src: st.src, focus: st.focus || "", offer: st.mc || "" };
+    const o = { ts: new Date().toISOString(), sex: st.sex, name: st.name, email: st.email, consent: st.consent, src: st.src, focus: st.focus || "", offer: st.mc || "", Tunnel: "1 Kompass" };   // 9.12: Opt-in Tunnel set at write time (was blank / "kompass")
     Q.forEach((q, i) => o[q.k] = st.scores[i]);
     o.lowest = Q[st.scores.indexOf(Math.min(...st.scores))].name;
     o.variant = st.v; if (st.phone) o.phone = st.phone;
