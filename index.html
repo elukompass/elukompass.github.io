@@ -787,5 +787,9 @@ posthog.init('phc_nYeFET3DW6aNxjxe8SU9pGXSGdHgKDZSk2PjH43KQELD',{api_host:'https
     const d = document.getElementById("legal"); d.showModal(); document.getElementById("legal-" + a.dataset.legal).scrollIntoView(); }));
   document.getElementById("legal-x").addEventListener("click", () => document.getElementById("legal").close());
 </script>
-<script src="assets/ytclean.js"></script></body>
+<script src="assets/ytclean.js"></script><script id="ph-identify-2012">/* 20.12: tie checkout clicks to a person — identify by email on form send */
+(function(){var done=0;function go(root){if(done||!window.posthog||!posthog.identify)return;var e=(root||document).querySelector('input[type=email],input[name=email]');var v=e&&e.value&&e.value.trim().toLowerCase();if(!v||v.indexOf('@')<1)return;var n=(root||document).querySelector('input[name=name],input[name=nimi],input[autocomplete=name]');try{posthog.identify(v,{email:v,name:n&&n.value||undefined});done=1}catch(x){}}
+document.addEventListener('submit',function(ev){go(ev.target)},true);
+document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('button,[type=submit]');if(b)go(b.closest('form')||document)},true);})();</script>
+</body>
 </html>
